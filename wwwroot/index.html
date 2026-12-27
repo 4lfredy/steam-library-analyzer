@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam Library Analyzer</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true">
+    <div class="rays"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+  </div>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32">
+            <rect x="6" y="26" width="8" height="16" rx="2.5" fill="currentColor"/>
+            <rect x="18" y="18" width="8" height="24" rx="2.5" fill="currentColor" opacity=".85"/>
+            <rect x="30" y="10" width="8" height="32" rx="2.5" fill="currentColor" opacity=".7"/>
+            <circle cx="38" cy="10" r="4" fill="#facc15"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Steam Library Analyzer</h1>
+          <p>آنالایزر کتابخانه استیم — ساعت بازی، حجم، ژانر و بازی‌های فراموش‌شده</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost" id="btnEnrich" title="دریافت نام و ژانر بازی‌ها از فروشگاه استیم">☁ دریافت اطلاعات فروشگاه</button>
+        <button class="btn ghost" id="btnExport" title="ذخیرهٔ خروجی CSV">⤓ خروجی CSV</button>
+        <button class="btn primary" id="btnRefresh" title="اسکن مجدد کتابخانه">⟳ اسکن مجدد</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <div>در حال اسکن کتابخانهٔ استیم…</div>
+      </div>
+
+      <div id="main" class="hidden">
+        <section class="stats" id="statsRow"></section>
+
+        <section class="charts">
+          <div class="card">
+            <div class="card-head"><h2>۱۰ بازی برتر بر اساس ساعت بازی</h2><span class="hint">ساعت</span></div>
+            <div id="chartTop" class="chart"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>وضعیت کتابخانه</h2><span class="hint">نصب‌شده / بازی‌شده</span></div>
+            <div id="chartStatus" class="chart"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>ژانرهای کتابخانه</h2><span class="hint" id="genreHint">—</span></div>
+            <div id="chartGenre" class="chart"></div>
+          </div>
+        </section>
+
+        <section class="card games-card">
+          <div class="card-head">
+            <h2>بازی‌ها</h2>
+            <span class="hint" id="gamesCount"></span>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="جستجوی نام بازی…" autocomplete="off">
+            <select id="statusFilter">
+              <option value="all">همهٔ بازی‌ها</option>
+              <option value="installed">نصب‌شده</option>
+              <option value="notinstalled">نصب‌نشده</option>
+              <option value="unplayed">بازی‌نشده (۰ ساعت)</option>
+              <option value="forgotten">فراموش‌شده (بیش از ۱ سال)</option>
+            </select>
+            <select id="sortSelect">
+              <option value="playtime">بیشترین ساعت بازی</option>
+              <option value="size">بیشترین حجم</option>
+              <option value="recent">آخرین اجرا</option>
+              <option value="name">نام (الفبا)</option>
+            </select>
+          </div>
+          <div class="games-list" id="gamesList"></div>
+        </section>
+
+        <section class="card insights-card">
+          <div class="card-head"><h2>بینش‌ها</h2><span class="hint">نکته‌های جالب از کتابخانهٔ شما</span></div>
+          <div class="insights" id="insights"></div>
+        </section>
+
+        <div class="foot" id="footInfo"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/echarts.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

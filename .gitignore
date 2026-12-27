@@ -1,0 +1,13 @@
+# Desktop shell build output
+desktop/bin/
+desktop/obj/
+dist/
+
+# Installer output
+installer/Output/
+installer/*.exe
+
+# Local artifacts
+*.log
+*.tmp
+.DS_Store

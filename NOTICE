@@ -1,0 +1,4 @@
+Steam Library Analyzer bundles or depends on the following third-party components:
+
+- Microsoft.Web.WebView2 (NuGet) — BSD-style license — https://learn.microsoft.com/microsoft-edge/webview2/
+- Vazirmatn font (wwwroot/fonts/Vazirmatn.woff2) — SIL Open Font License 1.1 — https://github.com/rastikerdar/vazirmatn
